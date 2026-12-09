@@ -284,7 +284,7 @@ export const education: Education[] = [
   { title: 'Clean Code, OOP and Data Structures in JavaScript; Next.js; React', place: 'Platzi' },
 ]
 
-export const languages: string[] = ['Spanish · native', 'English · professional working proficiency, written and spoken']
+export const languages: string[] = ['Spanish · native', 'English · fluent']
 
 export const stack: StackGroup[] = [
   { name: 'Frontend', items: ['Vue 3', 'Nuxt', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Pinia', 'Vue Router', 'Vite', 'Tailwind CSS', 'PrimeVue', 'WebSockets'] },
