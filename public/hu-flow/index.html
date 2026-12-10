@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>hu-flow · AI agent workflow by Agustín Rodriguez</title>
-<meta name="description" content="hu-flow: 12 Claude Code agents that take a user story to a merge-ready branch, with a human at every checkpoint. Interactive walkthrough.">
+<meta name="description" content="hu-flow: 12 Claude Code agents that take a user story or a bug to a merge request, with a human at every checkpoint. Interactive walkthrough and real numbers.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="hu-flow · AI agent workflow by Agustín Rodriguez">
-<meta property="og:description" content="From user story to merge-ready branch, with a human at every checkpoint. Watch each command run.">
+<meta property="og:description" content="From user story to merge request, with a human at every checkpoint. Watch each command run and see the real numbers.">
 <meta property="og:url" content="https://agustin-1998.github.io/hu-flow/">
 <meta property="og:image" content="https://agustin-1998.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +69,7 @@ h1 em{font-style:normal;color:var(--stop)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted);align-items:center}
 .legend .ok::before,.legend .st::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:-1px}
 .legend .st::before{border-radius:2px;background:var(--stop);transform:rotate(45deg)}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;padding-top:44px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;padding-top:44px}
 .note{display:grid;gap:8px;align-content:start;padding-top:14px;border-top:2px solid var(--accent);min-width:0}
 .note.st{border-top-color:var(--stop)}
 .note h3{font-size:1.05rem}
@@ -211,6 +211,126 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
   .fs-log ol{scroll-behavior:auto}
 }
 /* FS-CSS:END */
+
+/* NR-BASE: base styles for the Real numbers section, scoped so the rest of the page does not change */
+section.nr{display:grid;gap:30px;padding-top:56px}
+.nr .sec-head{display:grid;gap:8px;max-width:74ch}
+.nr .sec-head h2{font-size:clamp(1.45rem,2.6vw,1.8rem);font-weight:800;letter-spacing:-.015em}
+.nr .sec-head p{color:var(--muted)}
+.nr h3{font-size:1.08rem;font-weight:700}
+.nr h4{font-family:var(--display);margin:0}
+.nr code{font-family:var(--mono);font-size:.84em;background:var(--sunk);border:1px solid var(--rule);border-radius:4px;padding:.05em .35em;white-space:nowrap}
+.nr .panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.nr .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.nr .tablebox{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.nr table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+.nr th,.nr td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--rule)}
+.nr thead th{border-top:0;background:var(--sunk);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:500}
+@media (max-width:480px){.nr code{white-space:normal;overflow-wrap:anywhere}}
+
+/* NR-CSS:BEGIN · sección Números reales. Sólido = medido, rayado = estimado. Colores de gráfico validados para daltonismo en los dos temas. */
+:root{--c-flow:#1E7A4C;--c-base:#7A52C2;--c-cal:#B0446F;--c-agent:#1E7A4C;--c-orq:#3A78C2;--c-wait:#C2410C;--c-cmp:#7C8882;--hatch:rgba(255,255,255,.5)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-flow:#2E9E67;--c-base:#8A6FDB;--c-cal:#D9707A;--c-agent:#2E9E67;--c-orq:#5A8FD3;--c-wait:#DB7536;--c-cmp:#7F8B85;--hatch:rgba(22,30,26,.5)}}
+:root[data-theme="dark"]{--c-flow:#2E9E67;--c-base:#8A6FDB;--c-cal:#D9707A;--c-agent:#2E9E67;--c-orq:#5A8FD3;--c-wait:#DB7536;--c-cmp:#7F8B85;--hatch:rgba(22,30,26,.5)}
+section.nr{gap:30px}
+.nr-block{display:grid;gap:14px;min-width:0}
+.nr-bh{display:grid;gap:6px;max-width:76ch}
+.nr-bh h3{font-size:1.22rem}
+.nr-bh p{color:var(--muted)}
+.nr-h4{font-size:1rem;margin-top:6px}
+.nr-note,.nr-cap{font-size:.9rem;color:var(--muted);max-width:76ch}
+.nr-lead{max-width:76ch}
+.nr .mono{font-family:var(--mono);font-size:.86em}
+/* claves de lectura */
+.nr-howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.nr-howto>div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:11px 13px;font-size:.9rem;color:var(--muted)}
+.nr-howto strong{color:var(--ink)}
+.nr-howto .sw{margin-top:6px}
+.sw{display:inline-block;width:16px;height:10px;border-radius:2px;flex:none;background-color:var(--c-flow)}
+.sw.none{background:none;border:1.5px solid var(--faint)}
+.sw.base,.nr-seg.base{background-color:var(--c-base)}
+.sw.cal,.nr-seg.cal{background-color:var(--c-cal)}
+.sw.k-agent,.nr-seg.k-agent{background-color:var(--c-agent)}
+.sw.orq,.nr-seg.orq{background-color:var(--c-orq)}
+.sw.wait,.nr-seg.wait{background-color:var(--c-wait)}
+.sw.cmp,.nr-seg.cmp{background-color:var(--c-cmp)}
+.nr-seg.flow{background-color:var(--c-flow)}
+.est.sw,.nr-seg.est{background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--hatch) 4px 7px)}
+.nr-tag{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:0 6px;vertical-align:1px;white-space:nowrap;border:1px solid var(--rule)}
+.nr-tag.m{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.nr-tag.e{color:var(--muted);background-color:var(--surface);background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--sunk) 4px 7px)}
+/* tarjetas */
+.nr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.nr-card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:7px;align-content:start;min-width:0}
+.nr-big{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2rem);line-height:1.1;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.nr-sub{font-size:.9rem;color:var(--muted)}
+.nr-vs{font-size:.9rem;color:var(--ink);padding-top:8px;border-top:1px dashed var(--rule)}
+/* gráficos de barras */
+.nr-legend,.nr-legend2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted)}
+.nr-legend li{display:flex;align-items:center;gap:7px}
+.nr-chart{display:grid;gap:18px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px 10px;min-width:0}
+.nr-group{display:grid;gap:10px}
+.nr-group h4{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.nr-row{display:grid;gap:5px;min-width:0}
+.nr-rl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:.9rem;color:var(--muted)}
+.nr-rl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.nr-rl code{font-size:.78rem}
+.nr-split{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nr-track{display:flex;gap:2px;height:14px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-repeat:repeat-x;box-shadow:inset -1px 0 0 var(--rule)}
+.nr-g5{background-size:20% 100%}
+.nr-g4{background-size:25% 100%}
+.nr-seg{display:block;height:100%;position:relative;flex:none;outline-offset:2px}
+.nr-seg:last-child{border-radius:0 4px 4px 0}
+.nr-seg::before{content:"";position:absolute;inset:-7px 0}
+.nr-axis{position:relative;height:22px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.7rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.nr-axis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.nr-axis span:first-child{transform:none}
+.nr-axis span:last-child{transform:translateX(-100%)}
+.nr-stack{display:flex;gap:2px;height:24px}
+.nr-stack .nr-seg{flex-basis:0;flex-shrink:1;min-width:1px}
+.nr-stack .nr-seg:first-child{border-radius:4px 0 0 4px}
+.nr-legend2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 18px}
+.nr-legend2 li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center}
+.nr-legend2 b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.nr-month{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.nr-month>div{display:grid;gap:3px;padding:10px 14px;border-left:3px solid var(--c-flow);background:var(--surface);border-radius:0 8px 8px 0}
+.nr-month>div+div{border-left-color:var(--c-base)}
+.nr-month b{font-family:var(--display);font-size:1.1rem}
+.nr-dev ul,.nr-limits ul,.nr-trust ul{margin:0;padding-left:1.15em;display:grid;gap:7px}
+.nr-points{margin:0;padding-left:1.15em;display:grid;gap:7px;max-width:84ch;font-size:.94rem}
+.nr-points li::marker{color:var(--faint)}
+/* cifras de calidad */
+.nr-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.nr-figs>div{display:grid;gap:4px;align-content:start;padding-top:10px;border-top:2px solid var(--accent)}
+.nr-figs b{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.nr-figs span{font-size:.9rem;color:var(--muted)}
+/* tablas */
+.nr .nr-wide table{min-width:1180px}
+.nr .nr-wide td,.nr .nr-wide tbody th{white-space:nowrap}
+.nr th.num,.nr td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nr tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.nr tbody th,.nr tbody td{padding:9px 12px}
+.nr thead th{padding:8px 12px;vertical-align:bottom}
+.nr thead th.grp{text-align:left;color:var(--muted);border-bottom:1px solid var(--rule)}
+.nr thead th.grp.est,.nr thead th.est{background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--rule) 4px 5px)}
+.nr td.est{background:var(--sunk)}
+.nr tr.tot th,.nr tr.tot td{font-weight:700;border-top:2px solid var(--faint)}
+.nr-sticky tbody th,.nr-sticky thead tr:last-child th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--rule)}
+.nr-sticky thead tr:last-child th:first-child{background:var(--sunk)}
+.nr .tablebox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* detalles */
+.nr-block>*,.nr-more{min-width:0}
+.nr-more>summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--accent);padding:4px 0}
+.nr-more[open]>summary{margin-bottom:10px}
+/* confianza y límites */
+.nr-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.nr-dl{margin:0;display:grid;grid-template-columns:140px minmax(0,1fr);gap:9px 14px;font-size:.92rem}
+.nr-dl dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.nr-dl dd{margin:0;color:var(--ink)}
+.nr-limits{box-shadow:inset 4px 0 0 var(--stop)}
+.nr-tip{position:fixed;z-index:40;max-width:280px;pointer-events:none;background:var(--term);color:var(--term-ink);border:1px solid var(--term-rule);border-radius:6px;padding:6px 9px;font-family:var(--mono);font-size:.76rem;line-height:1.4}
+@media (max-width:560px){.nr-dl{grid-template-columns:minmax(0,1fr);gap:2px}.nr-dl dd{margin-bottom:8px}}
+/* NR-CSS:END */
 </style>
 
 <div class="wrap">
@@ -221,13 +341,13 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 
   <header class="hero">
     <span class="eyebrow">AI agent workflow · Claude Code</span>
-    <h1>From user story to merge-ready branch, with a human at <em>every checkpoint</em>.</h1>
-    <p class="lead">hu-flow is a workflow of 12 Claude Code agents for day-to-day product work. It reads an Azure DevOps user story, asks what is missing, plans, writes the code and the tests, verifies every acceptance criterion in a real browser or against the API, and runs code, security and vulnerability reviews. The developer approves every checkpoint and nothing is pushed without their word.</p>
+    <h1>From user story to merge request, with a human at <em>every checkpoint</em>.</h1>
+    <p class="lead">hu-flow is a workflow of 12 Claude Code agents for day-to-day product work. It reads an Azure DevOps user story, asks what is missing, plans, writes the code and the tests, verifies every acceptance criterion in a real browser or against the API, and runs code, security and vulnerability reviews. When the developer says “push”, it pushes the branch and opens the merge request: title, target branch, labels, a description for the reviewer, assigned and with reviewers. Nothing goes out if the tests cover less than 70% of what changed, and the developer approves every checkpoint.</p>
     <div class="facts">
       <div class="fact"><b>12</b><span>agents</span></div>
       <div class="fact"><b>4</b><span>human checkpoints</span></div>
-      <div class="fact"><b>693</b><span>automated tests of the workflow</span></div>
-      <div class="fact"><b>0</b><span>automatic merges</span></div>
+      <div class="fact"><b>1,268</b><span>automated tests of the workflow</span></div>
+      <div class="fact"><b>0</b><span>merge requests merged automatically</span></div>
     </div>
   </header>
 
@@ -243,9 +363,10 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
     <div class="note st">
       <h3>Guardrails, not good intentions</h3>
       <ul>
-        <li>Hooks check every command before it runs. Merges, rebases, force pushes, files outside the approved plan and traffic outside localhost are blocked.</li>
-        <li>Nothing is pushed until the developer types <code>push</code>.</li>
+        <li>Hooks check every command before it runs. Rebases, force pushes, files outside the approved plan and traffic outside localhost are blocked. The only merge allowed brings the base branch in to resolve conflicts.</li>
+        <li>Nothing is pushed until the developer types <code>push</code>. The one exception is a merge-conflict fix, and only with lint and the full test suite green.</li>
         <li>Agents never touch git or publish anything; the session does, with approval.</li>
+        <li>Everything posted to GitLab is checked first, so nothing can trigger an action or leak internal data.</li>
       </ul>
     </div>
     <div class="note">
@@ -253,21 +374,295 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
       <ul>
         <li>Every acceptance criterion and every Figma flow is checked on the final code, measured to ±1 px.</li>
         <li>APIs get real calls to every endpoint, including without a session and with a role that should be denied.</li>
+        <li>Tests must cover at least 70% of the lines that changed, or there is no push and no merge request. Tests that assert nothing are rejected in review.</li>
         <li>If anything changes after that, the whole pass runs again.</li>
       </ul>
     </div>
     <div class="note">
       <h3>Measured, not guessed</h3>
       <ul>
-        <li>Used on 4 user stories and 5 bug fixes in production work.</li>
+        <li>Used in production work since September 2026: 8 user stories and 16 bugs taken to the merge request, plus 40 merge request reviews.</li>
+        <li>Every story and bug is timed step by step, automatically. The numbers below come from those logs.</li>
         <li>A token-cost analysis of 6,776 model calls showed that 64% of the spend was re-sent context, which led to shorter verification batches.</li>
-        <li>The code is private; this page shows how it works.</li>
+        <li>A triage that predicts when a one-page plan is enough, instead of the full planner, runs in shadow mode first. It only switches on after 5 predicted cases with zero misses.</li>
+        <li>The code is private; this page shows what it does and what it delivers.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Built for the day to day</h3>
+      <ul>
+        <li>Explains each story or bug in plain words before asking anything.</li>
+        <li>Works on more than one story at a time on the same machine, without disturbing the one being tested.</li>
+        <li>Resolves merge request conflicts by keeping both sides, and stops to ask when two pieces of logic clash.</li>
+        <li>Links the merge requests of the same story across repositories, so reviewers see the whole change.</li>
+        <li>Every morning it writes a summary of the previous day for the stand-up.</li>
       </ul>
     </div>
   </div>
 
+<section id="real-numbers" class="nr" aria-labelledby="nr-title">
+  <div class="sec-head">
+    <span class="eyebrow">Real numbers · snapshot of Dec 10, 2026, 11:42</span>
+    <h2 id="nr-title">How long a user story or a bug takes to reach the merge request</h2>
+    <p>The product has two web portals and a backend. These are the real sessions of the workflow between Oct 6 and Dec 10, 2026: the 19 items that reached the push, 13 bugs and 6 user stories. The time of the workflow is <strong>measured</strong>. The time by hand is an <strong>estimate</strong> of what the same work would take with Copilot and with the same coverage.</p>
+  </div>
+
+  <div class="nr-howto">
+    <div><span class="sw flow"></span><p><strong>Measured.</strong> The time of the workflow. It comes from the logs of the work sessions, where each step has its exact time.</p></div>
+    <div><span class="sw base est"></span><p><strong>Estimated.</strong> What the same work would take by hand, with the same coverage. The quantities are real; the time per unit is an assumption.</p></div>
+    <div><span class="sw none"></span><p><strong>Work time.</strong> Agents, orchestrator and developer wait. It is the time you can compare with a workday: it does not count nights, breaks or other tasks.</p></div>
+  </div>
+
+  <div class="nr-cards">
+    <article class="nr-card">
+      <span class="eyebrow">Bug · average of 13</span>
+      <p class="nr-big">4 h 14 min</p>
+      <p class="nr-sub"><span class="nr-tag m">measured</span> of work time with the workflow; the median is 3 h 56 min</p>
+      <p class="nr-vs"><span class="nr-tag e">estimated</span> about 11 h 14 min by hand, with the same coverage</p>
+    </article>
+    <article class="nr-card">
+      <span class="eyebrow">User story · average of 6</span>
+      <p class="nr-big">7 h 9 min</p>
+      <p class="nr-sub"><span class="nr-tag m">measured</span> of work time with the workflow; the median is 5 h 10 min</p>
+      <p class="nr-vs"><span class="nr-tag e">estimated</span> about 38 h 43 min by hand, with the same coverage</p>
+    </article>
+    <article class="nr-card">
+      <span class="eyebrow">In two months</span>
+      <p class="nr-big">19 finished</p>
+      <p class="nr-sub">13 bugs and 6 user stories reached the push between Oct 6 and Dec 10, 2026.</p>
+    </article>
+    <article class="nr-card">
+      <span class="eyebrow">By hand compared with the workflow</span>
+      <p class="nr-big">≈ 2.7× and 5.4×</p>
+      <p class="nr-sub">2.7 times for bugs and 5.4 times for user stories, with the same coverage.</p>
+      <p class="nr-vs"><span class="nr-tag e">estimated</span> it comes from the time by hand, which is an estimate</p>
+    </article>
+  </div>
+  <p class="nr-note">The median shows the typical case better than the average, which goes up because of the biggest items: one story that touched three repositories and two bugs whose merge request got review fixes days after the push.</p>
+  <p class="nr-note">Two more items reached the push but are left out of this snapshot: the meter recorded an agent running for 49 and 19 hours in a row (it started and never logged its end). They will be added once the meter is fixed.</p>
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>With the workflow vs. by hand, by type</h3>
+      <p>Average per item, all on the same scale. By hand is split into <strong>base</strong>, the work you would do anyway without the extra coverage, and <strong>quality</strong>, the extra coverage that the workflow also delivers. Hover over a bar to see its value.</p>
+    </div>
+    <ul class="nr-legend">
+      <li><span class="sw flow"></span>With the workflow (measured)</li>
+      <li><span class="sw base est"></span>Base by hand (estimated)</li>
+      <li><span class="sw cal est"></span>Quality by hand (estimated)</li>
+    </ul>
+    <div class="nr-chart" role="img" aria-label="Average per item. Bug: 4 h 14 min with the workflow, measured, against about 11 h 14 min by hand, estimated. User story: 7 h 9 min with the workflow, measured, against about 38 h 43 min by hand, estimated.">
+<div class="nr-group"><h4>Bug · average of 13</h4><div class="nr-row">
+  <div class="nr-rl"><span>With the workflow <span class="nr-tag m">measured</span></span><b>4 h 14 min</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg flow" style="width:10.574%" tabindex="0" data-tip="With the workflow, measured: 4 h 14 min"></i></div>
+</div><div class="nr-row">
+  <div class="nr-rl"><span>By hand, same coverage <span class="nr-tag e">estimated</span></span><b>about 11 h 14 min</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg base est" style="width:calc(9.231% - 1px)" tabindex="0" data-tip="Base by hand, estimated: 3 h 42 min"></i><i class="nr-seg cal est" style="width:calc(18.856% - 1px)" tabindex="0" data-tip="Quality by hand, estimated: 7 h 33 min"></i></div><p class="nr-split">base 3 h 42 min + quality 7 h 33 min</p>
+</div></div>
+<div class="nr-group"><h4>User story · average of 6</h4><div class="nr-row">
+  <div class="nr-rl"><span>With the workflow <span class="nr-tag m">measured</span></span><b>7 h 9 min</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg flow" style="width:17.868%" tabindex="0" data-tip="With the workflow, measured: 7 h 9 min"></i></div>
+</div><div class="nr-row">
+  <div class="nr-rl"><span>By hand, same coverage <span class="nr-tag e">estimated</span></span><b>about 38 h 43 min</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg base est" style="width:calc(26.667% - 1px)" tabindex="0" data-tip="Base by hand, estimated: 10 h 40 min"></i><i class="nr-seg cal est" style="width:calc(70.125% - 1px)" tabindex="0" data-tip="Quality by hand, estimated: 28 h 3 min"></i></div><p class="nr-split">base 10 h 40 min + quality 28 h 3 min</p>
+</div></div>
+<div class="nr-axis" aria-hidden="true"><span style="left:0%">0 h</span><span style="left:25%">10 h</span><span style="left:50%">20 h</span><span style="left:75%">30 h</span><span style="left:100%">40 h</span></div>
+</div>
+    <div class="nr-month">
+      <div><span class="eyebrow">In two months · measured</span><p><b>97 h 52 min</b> of work time with the workflow, about 12.2 workdays of 8 hours.</p></div>
+      <div><span class="eyebrow">In two months · estimated</span><p><b>about 378 h 21 min</b> by hand with the same coverage, about 47 workdays.</p></div>
+    </div>
+    <details class="nr-more">
+      <summary>See the averages in a table</summary>
+      <p class="nr-cap">Hours as <span class="mono">h:mm</span>: 3:25 means 3 hours and 25 minutes, not 3.25 hours.</p>
+<div class="tablebox nr-wide" tabindex="0" role="region" aria-label="Averages of the 19 finished items"><table><thead>
+<tr><th colspan="7" class="grp">Measured · with the workflow</th><th colspan="5" class="grp est">Estimated · by hand, same coverage</th></tr>
+<tr><th scope="col" class="">Type</th><th scope="col" class="num ">Count</th><th scope="col" class="num ">Work (average)</th><th scope="col" class="num ">Work (median)</th><th scope="col" class="num ">Agents</th><th scope="col" class="num ">Orchestrator</th><th scope="col" class="num ">Developer wait</th><th scope="col" class="num est">By hand, estimated (average)</th><th scope="col" class="num est">By hand, estimated (median)</th><th scope="col" class="num est">Base by hand</th><th scope="col" class="num est">Quality by hand</th><th scope="col" class="num est">By hand / work</th></tr></thead><tbody>
+<tr><th scope="row" class="">Bug</th><td class="num">13</td><td class="num">4:14</td><td class="num">3:56</td><td class="num">2:19</td><td class="num">0:53</td><td class="num">0:58</td><td class="num est">11:14</td><td class="num est">10:31</td><td class="num est">3:42</td><td class="num est">7:33</td><td class="num est">2.7</td></tr>
+<tr><th scope="row" class="">User story</th><td class="num">6</td><td class="num">7:09</td><td class="num">5:10</td><td class="num">4:48</td><td class="num">1:14</td><td class="num">1:05</td><td class="num est">38:43</td><td class="num est">34:34</td><td class="num est">10:40</td><td class="num est">28:03</td><td class="num est">5.4</td></tr>
+</tbody></table></div>
+    </details>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>Where the work time of the workflow goes</h3>
+      <p>The 19 items add up to 97 h 52 min of work time, measured. Each minute of a session counts as one thing only.</p>
+    </div>
+    <div class="nr-stack" role="img" aria-label="Work time of the 19 items: agents 60.3%, orchestrator 19.4%, developer wait 19.6%, conversation compaction 0.7%."><i class="nr-seg k-agent" style="flex-grow:60.3" tabindex="0" data-tip="Agents: 60.3% · 59 h"></i><i class="nr-seg orq" style="flex-grow:19.4" tabindex="0" data-tip="Orchestrator: 19.4% · 19 h 1 min"></i><i class="nr-seg wait" style="flex-grow:19.6" tabindex="0" data-tip="Developer wait: 19.6% · 19 h 8 min"></i><i class="nr-seg cmp" style="flex-grow:0.7" tabindex="0" data-tip="Conversation compaction: 0.7% · 42 min"></i></div>
+<ul class="nr-legend2"><li><span class="sw k-agent"></span><span>Agents</span><b>60.3% · 59 h</b></li><li><span class="sw orq"></span><span>Orchestrator</span><b>19.4% · 19 h 1 min</b></li><li><span class="sw wait"></span><span>Developer wait</span><b>19.6% · 19 h 8 min</b></li><li><span class="sw cmp"></span><span>Conversation compaction</span><b>0.7% · 42 min</b></li></ul>
+    <p class="nr-lead">In each hour of work time, about 36 minutes are agents working, about 12 the main session coordinating and about 12 the workflow waiting for the developer.</p>
+    <div class="panel nr-dev">
+      <h3>The developer is part of the loop</h3>
+      <ul>
+        <li>They approve the scope, the plan and the push; their “push” also opens the merge request. Their wait is 19.6% of the work time.</li>
+        <li>The wait was, on average, 58 min per bug and 1 h 5 min per user story.</li>
+        <li>Counting the shared sessions only once, the workflow stopped 189 times to ask them something with options (scope, questions about the story, plan, fixes) and told them 70 times that something was ready to review.</li>
+        <li>What they do outside the workflow, like testing by hand on their machine, reviewing in GitLab or being in meetings, is not part of the work time: it counts as a break.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>Writing code is a small part; making sure is the biggest part</h3>
+      <p>Agent time by group. There were 590 agent runs that add up to 78 h 26 min. In this sum, if two agents run at the same time both count; that is why it is more than the 59 h of agents in the previous chart.</p>
+    </div>
+    <div class="nr-chart" role="img" aria-label="Agent time by group: Verification 37.3%; Planning 28.8%; Review and security 20.3%; Code and tests 13.5%.">
+<div class="nr-row">
+  <div class="nr-rl"><span><strong>Verification</strong></span><b>37.3% · 29 h 16 min · 294 runs</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg k-agent" style="width:93.29%" tabindex="0" data-tip="Verification: 37.3% of agent time · 29 h 16 min · 294 runs"></i></div>
+</div><div class="nr-row">
+  <div class="nr-rl"><span><strong>Planning</strong></span><b>28.8% · 22 h 37 min · 82 runs</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg k-agent" style="width:72.09%" tabindex="0" data-tip="Planning: 28.8% of agent time · 22 h 37 min · 82 runs"></i></div>
+</div><div class="nr-row">
+  <div class="nr-rl"><span><strong>Review and security</strong></span><b>20.3% · 15 h 57 min · 97 runs</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg k-agent" style="width:50.84%" tabindex="0" data-tip="Review and security: 20.3% of agent time · 15 h 57 min · 97 runs"></i></div>
+</div><div class="nr-row">
+  <div class="nr-rl"><span><strong>Code and tests</strong></span><b>13.5% · 10 h 36 min · 117 runs</b></div>
+  <div class="nr-track nr-g4"><i class="nr-seg k-agent" style="width:33.79%" tabindex="0" data-tip="Code and tests: 13.5% of agent time · 10 h 36 min · 117 runs"></i></div>
+</div>
+<div class="nr-axis" aria-hidden="true"><span style="left:0%">0%</span><span style="left:25%">10%</span><span style="left:50%">20%</span><span style="left:75%">30%</span><span style="left:100%">40%</span></div>
+</div>
+    <ul class="nr-points">
+      <li>Writing code takes about 5% of the agent time, and code and tests together take 13.5%.</li>
+      <li>Verification takes 37.3%, planning 28.8%, and code and security review 20.3%. Most of the cost of the workflow is in making sure, not in writing code.</li>
+      <li>In 5 of the 13 items with a recorded verification close, the first pass did not close cleanly (it found failures, it was incomplete or the code changed in the middle) and it was repeated in full before the push.</li>
+    </ul>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>What the workflow verified in the 19 items</h3>
+      <p>Real quantities, counted from what each item left behind.</p>
+    </div>
+    <div class="nr-figs">
+      <div><b>115</b><span>acceptance criteria checks</span></div>
+      <div><b>191</b><span>flows walked through end to end, in the browser or against the API</span></div>
+      <div><b>1135</b><span>measurements against Figma, with a 1-pixel tolerance</span></div>
+      <div><b>223</b><span>security points reviewed, plus 10 vulnerability scans</span></div>
+      <div><b>65</b><span>full verification passes recorded</span></div>
+      <div><b>218</b><span>questions logged</span></div>
+    </div>
+    <p class="nr-note">Criteria, flows and passes are counted per portal or repository: a criterion that applies to both portals counts twice, because it is checked twice. Measurements against Figma exist only where there was a design pass: the stories with screens and the visual bugs.</p>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>Detail per item</h3>
+      <p>The 19 items that reached the push, in the order they started.</p>
+    </div>
+    <p class="nr-cap">Hours as <span class="mono">h:mm</span>: 3:25 means 3 hours and 25 minutes, not 3.25 hours.</p>
+<div class="tablebox nr-wide nr-sticky" tabindex="0" role="region" aria-label="Detail per item"><table><thead>
+<tr><th colspan="10" class="grp">Measured · session logs</th><th colspan="4" class="grp est">Estimated · by hand, same coverage</th></tr>
+<tr><th scope="col" class="">Label</th><th scope="col" class="">Where</th><th scope="col" class="">Start</th><th scope="col" class="num ">Days with activity</th><th scope="col" class="num ">Calendar</th><th scope="col" class="num ">Work</th><th scope="col" class="num ">Agents</th><th scope="col" class="num ">Orchestrator</th><th scope="col" class="num ">Developer wait</th><th scope="col" class="">Verification passes (first clean pass)</th><th scope="col" class="num est">By hand</th><th scope="col" class="num est">Base</th><th scope="col" class="num est">Quality</th><th scope="col" class="num est">By hand / work</th></tr></thead><tbody>
+<tr><th scope="row" class="">Bug 1</th><td class="">Admin portal</td><td class="">Oct 6</td><td class="num">2</td><td class="num">48:01</td><td class="num">3:56</td><td class="num">2:29</td><td class="num">0:55</td><td class="num">0:33</td><td class="num">not recorded</td><td class="num est">5:21</td><td class="num est">3:00</td><td class="num est">2:21</td><td class="num est">1.4</td></tr>
+<tr><th scope="row" class="">Story 1</th><td class="">Admin portal and merchant portal</td><td class="">Oct 7</td><td class="num">4</td><td class="num">312:24</td><td class="num">6:25</td><td class="num">4:56</td><td class="num">1:04</td><td class="num">0:25</td><td class="num">not recorded</td><td class="num est">44:11</td><td class="num est">12:00</td><td class="num est">32:11</td><td class="num est">6.9</td></tr>
+<tr><th scope="row" class="">Story 2</th><td class="">Backend, admin portal and merchant portal</td><td class="">Oct 13</td><td class="num">3</td><td class="num">54:38</td><td class="num">18:08</td><td class="num">12:39</td><td class="num">3:14</td><td class="num">2:08</td><td class="num">12 (3rd)</td><td class="num est">80:13</td><td class="num est">16:00</td><td class="num est">64:13</td><td class="num est">4.4</td></tr>
+<tr><th scope="row" class="">Bug 2</th><td class="">Admin portal</td><td class="">Oct 20</td><td class="num">4</td><td class="num">74:43</td><td class="num">3:19</td><td class="num">1:55</td><td class="num">0:46</td><td class="num">0:38</td><td class="num">3 (1st)</td><td class="num est">14:21</td><td class="num est">3:00</td><td class="num est">11:21</td><td class="num est">4.3</td></tr>
+<tr><th scope="row" class="">Bug 3</th><td class="">Merchant portal (also reproduced in the admin portal)</td><td class="">Oct 20</td><td class="num">4</td><td class="num">73:49</td><td class="num">5:50</td><td class="num">3:34</td><td class="num">1:15</td><td class="num">1:00</td><td class="num">4 (2nd)</td><td class="num est">15:48</td><td class="num est">3:00</td><td class="num est">12:48</td><td class="num est">2.7</td></tr>
+<tr><th scope="row" class="">Bug 4</th><td class="">Admin portal</td><td class="">Oct 20</td><td class="num">4</td><td class="num">71:08</td><td class="num">4:31</td><td class="num">3:04</td><td class="num">0:44</td><td class="num">0:43</td><td class="num">3 (1st)</td><td class="num est">8:26</td><td class="num est">3:00</td><td class="num est">5:26</td><td class="num est">1.9</td></tr>
+<tr><th scope="row" class="">Bug 5</th><td class="">Merchant portal</td><td class="">Oct 20</td><td class="num">3</td><td class="num">46:21</td><td class="num">3:56</td><td class="num">2:38</td><td class="num">0:39</td><td class="num">0:39</td><td class="num">1 (1st)</td><td class="num est">10:31</td><td class="num est">3:00</td><td class="num est">7:31</td><td class="num est">2.7</td></tr>
+<tr><th scope="row" class="">Bug 6</th><td class="">Admin portal and merchant portal</td><td class="">Oct 27</td><td class="num">1</td><td class="num">5:44</td><td class="num">2:14</td><td class="num">1:33</td><td class="num">0:26</td><td class="num">0:14</td><td class="num">2 (1st)</td><td class="num est">8:00</td><td class="num est">4:30</td><td class="num est">3:30</td><td class="num est">3.6</td></tr>
+<tr><th scope="row" class="">Bug 7</th><td class="">Admin portal and merchant portal</td><td class="">Oct 27</td><td class="num">1</td><td class="num">5:44</td><td class="num">2:14</td><td class="num">1:33</td><td class="num">0:26</td><td class="num">0:14</td><td class="num">3 (2nd)</td><td class="num est">10:36</td><td class="num est">4:30</td><td class="num est">6:06</td><td class="num est">4.7</td></tr>
+<tr><th scope="row" class="">Story 3</th><td class="">Merchant portal</td><td class="">Oct 28</td><td class="num">1</td><td class="num">3:55</td><td class="num">3:55</td><td class="num">1:58</td><td class="num">1:21</td><td class="num">0:35</td><td class="num">3 (2nd)</td><td class="num est">24:57</td><td class="num est">8:00</td><td class="num est">16:57</td><td class="num est">6.4</td></tr>
+<tr><th scope="row" class="">Bug 8</th><td class="">Admin portal and merchant portal</td><td class="">Nov 2</td><td class="num">1</td><td class="num">4:04</td><td class="num">4:04</td><td class="num">2:14</td><td class="num">1:38</td><td class="num">0:08</td><td class="num">2 (1st)</td><td class="num est">11:10</td><td class="num est">4:30</td><td class="num est">6:40</td><td class="num est">2.7</td></tr>
+<tr><th scope="row" class="">Bug 9</th><td class="">Admin portal</td><td class="">Nov 3</td><td class="num">1</td><td class="num">1:59</td><td class="num">0:40</td><td class="num">0:27</td><td class="num">0:06</td><td class="num">0:06</td><td class="num">1 (close not recorded)</td><td class="num est">5:05</td><td class="num est">3:00</td><td class="num est">2:05</td><td class="num est">7.6</td></tr>
+<tr><th scope="row" class="">Bug 10</th><td class="">Admin portal and merchant portal</td><td class="">Nov 5</td><td class="num">3</td><td class="num">174:51</td><td class="num">9:41</td><td class="num">4:38</td><td class="num">1:12</td><td class="num">3:35</td><td class="num">11 (2nd)</td><td class="num est">26:59</td><td class="num est">4:30</td><td class="num est">22:29</td><td class="num est">2.8</td></tr>
+<tr><th scope="row" class="">Bug 11</th><td class="">Backend</td><td class="">Nov 6</td><td class="num">2</td><td class="num">288:50</td><td class="num">2:38</td><td class="num">0:59</td><td class="num">0:27</td><td class="num">1:12</td><td class="num">2 (1st)</td><td class="num est">7:10</td><td class="num est">3:00</td><td class="num est">4:10</td><td class="num est">2.7</td></tr>
+<tr><th scope="row" class="">Story 4</th><td class="">Merchant portal</td><td class="">Nov 12</td><td class="num">2</td><td class="num">23:24</td><td class="num">2:35</td><td class="num">1:40</td><td class="num">0:48</td><td class="num">0:08</td><td class="num">1 (close not recorded)</td><td class="num est">14:40</td><td class="num est">8:00</td><td class="num est">6:40</td><td class="num est">5.7</td></tr>
+<tr><th scope="row" class="">Bug 12</th><td class="">Admin portal and merchant portal</td><td class="">Nov 24</td><td class="num">1</td><td class="num">6:39</td><td class="num">1:43</td><td class="num">1:12</td><td class="num">0:14</td><td class="num">0:16</td><td class="num">2 (1st)</td><td class="num est">7:15</td><td class="num est">4:30</td><td class="num est">2:45</td><td class="num est">4.2</td></tr>
+<tr><th scope="row" class="">Bug 13</th><td class="">Backend and admin portal</td><td class="">Nov 24</td><td class="num">3</td><td class="num">49:24</td><td class="num">10:13</td><td class="num">3:57</td><td class="num">2:47</td><td class="num">3:22</td><td class="num">6 (1st)</td><td class="num est">15:21</td><td class="num est">4:30</td><td class="num est">10:51</td><td class="num est">1.5</td></tr>
+<tr><th scope="row" class="">Story 5</th><td class="">Backend and admin portal</td><td class="">Dec 2</td><td class="num">2</td><td class="num">191:44</td><td class="num">9:19</td><td class="num">6:27</td><td class="num">0:46</td><td class="num">2:02</td><td class="num">8 (2nd)</td><td class="num est">55:50</td><td class="num est">12:00</td><td class="num est">43:50</td><td class="num est">6.0</td></tr>
+<tr><th scope="row" class="">Story 6</th><td class="">Backend</td><td class="">Dec 3</td><td class="num">1</td><td class="num">2:31</td><td class="num">2:31</td><td class="num">1:07</td><td class="num">0:13</td><td class="num">1:10</td><td class="num">1 (close not recorded)</td><td class="num est">12:27</td><td class="num est">8:00</td><td class="num est">4:27</td><td class="num est">4.9</td></tr>
+<tr class="tot"><th scope="row" class="">Total</th><td class=""></td><td class=""></td><td class="num"></td><td class="num">1439:53</td><td class="num">97:52</td><td class="num">59:00</td><td class="num">19:01</td><td class="num">19:08</td><td class="">65</td><td class="num est">378:21</td><td class="num est">112:00</td><td class="num est">266:21</td><td class="num est">3.9</td></tr>
+</tbody></table></div>
+    <ul class="nr-points">
+      <li><strong>Same day, same session.</strong> Some bugs were worked on together in one session. In those cases the shared time is split in equal parts, so the split per item is approximate.</li>
+      <li><strong>Long calendar time.</strong> Several items show hundreds of hours of calendar time because a review fix came days after the push. That is nights, weekends and waiting; the work time is what counts.</li>
+      <li><strong>Passes.</strong> A pass is a full verification of one portal or of the backend. The number in brackets is the pass where it first closed cleanly. Bug 1 and Story 1 are from before the workflow recorded passes.</li>
+      <li><strong>Same size, different work.</strong> The first three stories were estimated at 3 story points each and took 3 h 55 min, 6 h 25 min and 18 h 8 min of work time. Story 2 touched the backend and both portals; Story 3 touched one portal.</li>
+    </ul>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>The equivalent by hand <span class="nr-tag e">estimated</span></h3>
+      <p><strong>The question.</strong> How long would it take to do by hand, with Copilot, the same work the workflow delivered, with the same coverage? Comparing only against the basics (writing the code, testing the happy path, pushing) would not be fair, because the workflow also checks each acceptance criterion and each flow in each portal, measures the design, repeats the whole verification if something changes, and reviews the code and the security.</p>
+      <p><strong>How it is calculated.</strong> Everything the workflow left behind is counted (criteria, flows, passes, measurements, security points, scans, review fixes, questions) and multiplied by an assumed time per unit, agreed by the developer. The quantities are real; the time per unit will be calibrated.</p>
+    </div>
+    <p class="nr-lead"><strong>Base and quality.</strong> “Base” is the work you would do anyway without the extra coverage. “Quality” is everything else: checking everything in each portal, the regression, the measured design, the security and the rest.</p>
+    <h4 class="nr-h4">Where the time by hand goes (19 items, about 378 h 21 min in total, estimated)</h4>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Where the time by hand goes"><table><thead>
+<tr><th scope="col" class="">Part</th><th scope="col" class="num ">Hours by hand, estimated (h:mm)</th><th scope="col" class="num ">% of total</th></tr></thead><tbody>
+<tr><th scope="row" class="">Base</th><td class="num">112:00</td><td class="num">29.6%</td></tr>
+<tr><th scope="row" class="">Verification (one pass)</th><td class="num">66:55</td><td class="num">17.7%</td></tr>
+<tr><th scope="row" class="">Regression</th><td class="num">101:15</td><td class="num">26.8%</td></tr>
+<tr><th scope="row" class="">Design</th><td class="num">37:50</td><td class="num">10.0%</td></tr>
+<tr><th scope="row" class="">Security</th><td class="num">12:26</td><td class="num">3.3%</td></tr>
+<tr><th scope="row" class="">Other</th><td class="num">47:55</td><td class="num">12.7%</td></tr>
+</tbody></table></div>
+    <ul class="nr-points">
+      <li><strong>Quality:</strong> 266 h 21 min, 70.4% of the total by hand (estimated).</li>
+    </ul>
+  </div>
+
+  <div class="nr-block">
+    <div class="nr-bh">
+      <h3>What if the assumptions are too high</h3>
+      <p>The time of the workflow is measured and does not change; the time by hand does. This is how the comparison looks if the time per unit were lower.</p>
+    </div>
+    <p class="nr-cap">Hours as <span class="mono">h:mm</span>: 3:25 means 3 hours and 25 minutes, not 3.25 hours.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Sensitivity"><table><thead>
+<tr><th scope="col" class="">Scenario</th><th scope="col" class="num ">Bug by hand (estimated)</th><th scope="col" class="num ">By hand / work (bug)</th><th scope="col" class="num ">User story by hand (estimated)</th><th scope="col" class="num ">By hand / work (user story)</th></tr></thead><tbody>
+<tr><th scope="row" class="">Agreed values</th><td class="num">11:14</td><td class="num">2.7</td><td class="num">38:43</td><td class="num">5.4</td></tr>
+<tr><th scope="row" class="">Quality takes half the time</th><td class="num">7:28</td><td class="num">1.8</td><td class="num">24:42</td><td class="num">3.5</td></tr>
+<tr><th scope="row" class="">Everything takes half the time</th><td class="num">5:37</td><td class="num">1.3</td><td class="num">19:22</td><td class="num">2.7</td></tr>
+<tr><th scope="row" class="">Quality counts for nothing (base only)</th><td class="num">3:42</td><td class="num">0.9</td><td class="num">10:40</td><td class="num">1.5</td></tr>
+</tbody></table></div>
+    <div class="two">
+      <div class="panel">
+        <h3>The floor</h3>
+        <p>Even if all the extra coverage counted for nothing, the workflow is still faster than the base by hand for a user story (7 h 9 min against 10 h 40 min, estimated). For a bug it is not: the base by hand (3 h 42 min, estimated) is less than the workflow (4 h 14 min). There, the difference is the verification the workflow delivers.</p>
+      </div>
+      <div class="panel">
+        <h3>The honest reading</h3>
+        <p>Counting the quality, the workflow comes out between 2.7 and 5.4 times faster for user stories, and between 1.3 and 2.7 times for bugs, depending on the assumptions. Without the quality, a small bug is faster by hand.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nr-trust">
+    <div class="panel">
+      <h3>How it was measured</h3>
+      <dl class="nr-dl">
+        <dt>What is measured</dt><dd>Each user story and each bug, from the first to the last time the workflow worked on it. The hours come from the logs of the work sessions, where each step has its exact time; since Nov 5, 2026 they are recorded live.</dd>
+        <dt>What is not stored</dt><dd>Only work item numbers, step names and times: nothing from the text of the stories, the conversations or the code.</dd>
+        <dt>Each minute</dt><dd>Counts as one thing only. <strong>Agents:</strong> at least one agent working. <strong>Orchestrator:</strong> the main session coordinating. <strong>Developer wait:</strong> the workflow stopped, waiting for an answer, an approval or a review. <strong>Break:</strong> more than 60 minutes with no activity, and the time between sessions (nights, weekends, other tasks).</dd>
+        <dt>Work time</dt><dd>Agents + orchestrator + developer wait, plus a few minutes of conversation compaction. It is the time you can compare with a workday.</dd>
+        <dt>What is included</dt><dd>The items that reached the push: 19 of the 26 measured. Left out: the 5 that did not reach the push and the 2 with the meter error.</dd>
+        <dt>Period and cut-off</dt><dd>From Oct 6 to Dec 10, 2026. The numbers are a snapshot of Dec 10, 2026, 11:42, and it can be generated again in the same way.</dd>
+      </dl>
+    </div>
+    <div class="panel">
+      <h3>How we made sure the numbers are real</h3>
+      <p>While measuring, errors in the meter itself showed up: hours counted for the wrong item, an agent resumed the next day counted as one long run, review fixes left uncounted. They were fixed before the numbers were published. One is still open, agents that never log their end, and the two items it affects are left out until it is fixed.</p>
+    </div>
+  </div>
+
+  <div class="panel nr-limits">
+    <h3>Limits</h3>
+    <ul>
+      <li><strong>Small sample.</strong> These are 6 user stories and 13 bugs from two months, from one developer; their averages are only a guide.</li>
+      <li><strong>By hand is estimated.</strong> The quantities are real; the time per unit is an assumption. It is calibrated by measuring a story or a bug done by hand with the same coverage, and when a value changes everything is recalculated.</li>
+      <li><strong>What is not in the work time:</strong> what the developer does outside the workflow; what happens before the first command, like reading the story for the first time; and what happens after the merge request: merge, deployment and the team's quality control.</li>
+      <li><strong>Period.</strong> The sessions from before Oct 6, 2026 had already been deleted, and the September pilot has no hours.</li>
+      <li><strong>No cross-check with Azure DevOps.</strong> The hours were not compared with the ones logged there.</li>
+    </ul>
+  </div>
+</section>
+
   <footer>
-    <span>hu-flow · Claude Code agents, hooks, skills and MCP</span>
+    <span>hu-flow · Claude Code agents, hooks, skills and MCP · updated Dec 10, 2026</span>
     <span><a href="/">agustin-1998.github.io</a> · <a href="https://www.linkedin.com/in/agustinrodriguez98" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/agustin-1998" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 </div>
@@ -291,7 +686,6 @@ function FlowSim(root, cfg) {
       '<article class="fs-card" aria-live="polite"></article>' +
       '<aside class="fs-side">' +
         '<figure class="fs-log" aria-label="' + esc(L.logAria) + '"><div class="head"><span>' + esc(L.logHead) + '</span><span>' + esc(L.logSide) + '</span></div><ol></ol></figure>' +
-        '<div class="fs-tree"><div class="t">' + esc(L.treeHead) + '</div><ul></ul></div>' +
       '</aside>' +
     '</div>' +
     '<div class="fs-done" hidden></div>' +
@@ -351,6 +745,7 @@ function FlowSim(root, cfg) {
   var shownLines = 0;
 
   function renderTree(k, animate) {
+    if (!tree) return;
     tree.innerHTML = '';
     var seen = {};
     for (var j = 0; j <= k; j++) {
@@ -386,9 +781,7 @@ function FlowSim(root, cfg) {
   function renderCard(s, k, waiting) {
     card.className = 'fs-card' + (s.kind === 'stop' ? ' stop' : '') + (reduce ? '' : ' swap');
     var head = '<div class="fs-head"><span class="fs-step">' + esc(L.stepWord) + ' ' + esc(s.n) + ' ' + esc(L.of) + ' ' + N + '</span>' + (s.mark ? '<span class="fs-mark">' + esc(s.mark) + '</span>' : '') + '</div>';
-    var dl = '<dl class="fs-dl">' +
-      (s.files && s.files.length ? '<dt>' + esc(L.leaves) + '</dt><dd class="fs-files">' + s.files.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join('') + '</dd>' : '') +
-      '</dl>';
+    var dl = '';
     var you = '<div class="fs-you"><span class="lbl">' + esc(s.kind === 'stop' ? L.yourTurn : L.you) + '</span><span>' + esc(s.you) + '</span>' +
       (s.kind === 'stop' ? '<span class="fs-wait"' + (waiting ? '' : ' hidden') + '>' + esc(L.waiting) + '</span>' : '') + '</div>';
     card.innerHTML = head + '<h3>' + esc(s.title) + '</h3><div class="fs-who">' + s.who.map(chip).join('') + '</div><p class="fs-desc">' + esc(s.desc) + '</p>' + meterHTML(s) + dl + you;
@@ -544,13 +937,13 @@ function FlowTabs(root, cmds, opts) {
   select(start);
 }
 
-/* One walkthrough per command. Each command lives in its own file: when the workflow changes, edit that file and rebuild the page (build.py). */
+/* One walkthrough per command. */
 var HF_CMDS = [];
 var HF_LABELS = {
   logAria: 'Simulated Claude Code session', logSide: 'Claude Code',
-  treeHead: 'Files written to ~/.hu-flow', treeEmpty: 'nothing yet',
+  treeHead: '', treeEmpty: '',
   prev: 'Previous step', next: 'Next step', play: 'Play', pause: 'Pause', resume: 'Resume', replay: 'Play again', restart: 'From the start',
-  stepWord: 'Step', of: 'of', leaves: 'Writes', you: 'The developer', yourTurn: 'Your turn', waiting: 'waiting for your answer…'
+  stepWord: 'Step', of: 'of', leaves: '', you: 'The developer', yourTurn: 'Your turn', waiting: 'waiting for your answer…'
 };
 function hfCmd(o) {
   var L = {}, k;
@@ -561,21 +954,21 @@ function hfCmd(o) {
 
 hfCmd({
   id: 'hu', label: '/hu <id>', sub: 'User story', stepsNote: '11 steps · 4 checkpoints',
-  note: 'A simulated user story, from reading the ticket to a pushed <code>feature/</code> branch.',
+  note: 'A simulated user story, from reading the ticket to a pushed branch and an open merge request.',
   labels: { rail: 'Steps of /hu', logHead: 'Example run · one user story' },
-  doneHTML: '<b>Pushed.</b><span>The branch is on GitLab with a ready-to-open merge request link. Merging, deploying and QA stay with the developer.</span>',
+  doneHTML: '<b>Pushed, merge request opened.</b><span>The branch is on GitLab and the merge request is open: assigned, with reviewers and a description for them. Merging, deploying and QA stay with the developer.</span>',
   steps: [
     { n: '1', short: 'Story', title: 'Read the user story', who: [['haiku', 'hu-reader']],
-      desc: 'Pulls the story from Azure DevOps (read-only), downloads its images and turns it into numbered acceptance criteria, data with their source, gaps, and the repos it seems to touch.',
-      files: ['hu/US-1042/story.md', 'hu/US-1042/spec.md'], you: 'Reads a five-line summary.',
+      desc: 'Pulls the story from Azure DevOps (read-only), downloads its images and turns it into numbered acceptance criteria, data with their source, gaps, and the repos it seems to touch. First it explains in plain words what the story is about.',
+      files: [], you: 'Reads what the story is about, then the details.',
       log: [{ m: '›', c: 'you', t: '/hu 1042' }, { t: 'hu-reader', d: '16 acceptance criteria' }] },
-    { n: '2', short: 'Scope', title: 'Scope and branches', who: [['main', 'session']],
+    { n: '2', short: 'Scope', kind: 'stop', mark: 'you confirm', title: 'Scope and branches', who: [['main', 'session']],
       desc: 'Matches the story against a search of each repo’s code and proposes which repos it belongs to, with the evidence. It never starts on its own.',
-      files: ['hu/US-1042/decisions.md'], you: 'Confirms the repos, the base branch and the branch name.',
+      files: [], you: 'Confirms the repos, the base branch and the branch name.',
       prompt: 'Which repos does it touch?', reply: '● both portals', wait: 1300 },
     { n: '3', short: 'Profile', title: 'Repo profile', who: [['sonnet', 'project-scout']],
       desc: 'Only when missing or when the manifest changed: stack, structure, style, API layer, model files to imitate, exact commands and a map of the codebase.',
-      files: ['admin-portal/project-profile.md'], you: 'Nothing.', dwell: 2000,
+      files: [], you: 'Nothing.', dwell: 2000,
       log: [{ t: 'project-scout', d: 'only if missing or the manifest changed' }] },
     { n: '4', short: 'Branch', title: 'Prepare branches', who: [['main', 'session']],
       desc: 'Checks out the base, pulls and creates the branch. A hook approves it automatically only if the name follows the convention and the base is allowed.',
@@ -583,36 +976,35 @@ hfCmd({
       log: [{ t: 'git checkout -b feature/US-1042-…', d: 'guardrail ✓' }] },
     { n: '5', short: 'Design', title: 'Design', who: [['main', 'session'], ['sonnet', 'design-reader']],
       desc: 'Orders the exported Figma frames and maps every screen to components that already exist, with exact copy, missing states and measurements.',
-      files: ['hu/US-1042/screens/', 'hu/US-1042/design.md'], you: 'Exports the Figma frames (PNG 2x).',
+      files: [], you: 'Exports the Figma frames (PNG 2x).',
       log: [{ t: 'design-reader', d: '13 frames → measurements' }] },
     { n: '6', short: 'Questions', kind: 'stop', mark: 'you answer', title: 'Questions', who: [['opus', 'planner · pass 1']],
       desc: 'Cross-checks story, design, repo profile and code. Anything undefined becomes a question with options and a recommended one: data source, errors, states, navigation.',
       meter: { type: 'count', to: 39, step: 4, label: 'questions answered, four at a time' },
-      files: ['hu/US-1042/questions.md'], you: 'Answers four at a time, picking an option or writing their own.',
+      files: [], you: 'Answers four at a time, picking an option or writing their own.',
       prompt: '39 questions for you, four at a time', reply: '39 answered', wait: 2600 },
     { n: '7', short: 'Plan', kind: 'stop', mark: 'you approve', title: 'Plan', who: [['opus', 'planner · pass 2']],
       desc: 'One plan per repo: estimated tasks, the files it may touch (a contract the guardrails enforce), tests and a verification route. Plus a one-page summary for the team.',
-      files: ['admin-portal/US-1042/plan.md', 'merchant-portal/US-1042/plan.md', 'hu/US-1042/summary.md'], you: 'Approves, adjusts or cancels. No approval, no code.',
+      files: [], you: 'Approves, adjusts or cancels. No approval, no code.',
       prompt: 'Plan: admin 11 h · merchant 10.5 h · approve?', reply: 'approve', wait: 1800 },
     { n: '8', short: 'Build', title: 'Build and verify', who: [['sonnet', 'implementer'], ['sonnet', 'test-writer'], ['sonnet', 'visual-qa']],
-      desc: 'Code task by task, unit tests, then short batches in a real browser against the local Docker stack, measuring against Figma. Failures go back to the implementer, at most 3 cycles. For an API, api-qa makes real calls, including without a session and with the wrong role.',
+      desc: 'Code task by task, unit tests until at least 70% of the changed lines are covered, then short batches in a real browser against the local Docker stack, measuring against Figma. Failures go back to the implementer, at most 3 cycles. For an API, api-qa makes real calls, including without a session and with the wrong role.',
       meter: { type: 'seq', items: [['sonnet', 'implementer'], ['sonnet', 'test-writer'], ['sonnet', 'visual-qa']], tandas: 4, tandasLabel: 'batches', result: 'merchant portal: AC ✅ 15 · ⚠️ 1 not verifiable in a browser' },
-      files: ['merchant-portal/US-1042/batches/', 'merchant-portal/US-1042/visual.md'], you: 'Nothing: test users log in by themselves.', dwell: 4200,
+      files: [], you: 'Nothing: test users log in by themselves.', dwell: 4200,
       log: [{ t: 'implementer → test-writer → visual-qa' }, { m: ' ', t: '', d: 'merchant portal: AC ✅ 15 · ⚠️ 1 not verifiable in a browser' }] },
     { n: '9', short: 'Review', title: 'Review', who: [['opus', 'reviewer'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner'], ['par', 'in parallel']],
       desc: 'Acceptance criteria, plan and conventions; a security review with the repo’s checklist; Trivy in Docker, like the merge request pipeline. Blockers go back to the implementer, at most 2 cycles.',
       meter: { type: 'par', items: [['opus', 'reviewer'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner']] },
-      files: ['merchant-portal/US-1042/review.md', 'merchant-portal/US-1042/security.md', 'merchant-portal/US-1042/vulns.md'], you: 'Nothing, unless there are new vulnerabilities or secrets.', dwell: 3000,
+      files: [], you: 'Nothing, unless there are new vulnerabilities or secrets.', dwell: 3000,
       log: [{ t: 'reviewer · security · trivy', d: 'in parallel' }] },
     { n: '10', short: 'Ready', kind: 'stop', mark: 'you test and decide', title: '“Story ready”', who: [['main', 'session']],
-      desc: 'An acceptance-criteria matrix per repo with evidence, then what changed, how to test it locally, data created and the commit message.',
-      files: ['hu/US-1042/status.md'], you: 'Reviews the diff, tests locally, asks for changes or types “push”.',
+      desc: 'An acceptance-criteria matrix per repo with evidence, then what changed, how to test it locally, data created and the commit message. It also drafts the merge request: a description for the reviewer and labels, each with its reason.',
+      files: [], you: 'Reviews the diff, tests locally, asks for changes or types “push”.',
       prompt: 'Story ready: AC and flow matrix', reply: 'push', wait: 1700 },
-    { n: '11', short: 'Push', kind: 'stop', mark: 'you confirm', title: 'Commit and push', who: [['main', 'session']],
-      desc: 'Stages file by file (only planned files), commits with the confirmed message and pushes the branch. A guardrail checks for unplanned files and asks before pushing.',
-      files: [], you: 'Confirms the push. Merge request, merge, deploy and QA stay human.',
-      prompt: 'guardrail: planned files only ✓ · push?', reply: 'yes', wait: 1300,
-      after: [{ t: 'push → merge request link', c: 'dim' }] }
+    { n: '11', short: 'Push + MR', title: 'Commit, push and merge request', who: [['main', 'session']],
+      desc: 'Stages only the planned files, commits and pushes: the developer’s “push” is the approval. A guardrail checks for unplanned files and the test coverage. Then it opens the merge request, assigned to the developer, with reviewers and ready for review.',
+      files: [], you: 'Nothing more to do: the “push” already approved it. Merge, deploy and QA stay human.', dwell: 3000,
+      log: [{ t: 'git push', d: 'guardrail: plan and coverage ✓' }, { t: 'merge request opened', d: 'assigned · reviewers · ready for review' }] }
   ]
 });
 
@@ -620,19 +1012,19 @@ hfCmd({
   id: 'bug', label: '/bug <id>', sub: 'Fix a bug', stepsNote: '11 steps · 4 checkpoints',
   note: 'A simulated bug. It reuses everything /hu shares and changes the core: reproduce, find the cause, write a failing test, apply the smallest fix, run a scoped regression. New <code>fix/</code> branch.',
   labels: { rail: 'Steps of /bug', logHead: 'Example run · one bug' },
-  doneHTML: '<b>Pushed.</b><span>A fix/ branch with the bug reproduced, fixed and covered by a test. Review comments on its merge request go through /hu-fix.</span>',
+  doneHTML: '<b>Pushed, merge request opened.</b><span>A fix/ branch with the bug reproduced, fixed and covered by a test, and its merge request open. Review comments go through /hu-fix.</span>',
   steps: [
     { n: '1', short: 'Bug', title: 'Read the bug', who: [['haiku', 'hu-reader · bug mode']],
-      desc: 'Builds the bug section: steps to reproduce, expected, actual and where it was seen, and turns it into acceptance criterion AC-1 (“given… when… then <expected>”). Notes the linked story. If the expected behavior is not written down, it does not invent it; real personal data is never copied.',
-      files: ['hu/BUG-2087/story.md', 'hu/BUG-2087/spec.md'], you: 'If the linked story never went through the workflow, chooses whether to bring its criteria into the regression.',
+      desc: 'First it explains in plain words what fails, for whom and when. Then it builds the bug section: steps to reproduce, expected, actual and where it was seen, and turns it into acceptance criterion AC-1 (“given… when… then <expected>”). Notes the linked story. If the expected behavior is not written down, it does not invent it; real personal data is never copied.',
+      files: [], you: 'If the linked story never went through the workflow, chooses whether to bring its criteria into the regression.',
       log: [{ m: '›', c: 'you', t: '/bug 2087' }, { t: 'hu-reader · bug mode', d: 'AC-1 · linked story' }] },
-    { n: '2', short: 'Scope', title: 'Scope and branch', who: [['main', 'session']],
+    { n: '2', short: 'Scope', kind: 'stop', mark: 'you confirm', title: 'Scope and branch', who: [['main', 'session']],
       desc: 'Same as /hu, with two changes: it proposes which repo the bug lives in (a portal or the backend) and asks whether another one needs the same fix.',
-      files: ['hu/BUG-2087/decisions.md'], you: 'Confirms the repo, the base branch and the fix/ branch name.',
+      files: [], you: 'Confirms the repo, the base branch and the fix/ branch name.',
       prompt: 'Which repo has the bug?', reply: '● merchant portal', wait: 1300 },
     { n: '3', short: 'Profile', title: 'Repo profile', who: [['sonnet', 'project-scout']],
       desc: 'Only when missing or when the manifest changed: stack, structure, style, API layer, model files and exact commands.',
-      files: ['merchant-portal/project-profile.md'], you: 'Nothing.', dwell: 2000,
+      files: [], you: 'Nothing.', dwell: 2000,
       log: [{ t: 'project-scout', d: 'only if missing or the manifest changed' }] },
     { n: '4', short: 'Branch', title: 'Prepare the branch', who: [['main', 'session']],
       desc: 'Checks out the base, pulls and creates the fix/ branch. A hook approves it only if the name follows the convention.',
@@ -640,43 +1032,42 @@ hfCmd({
       log: [{ t: 'git checkout -b fix/BUG-2087-…', d: 'guardrail ✓' }] },
     { n: '5', short: 'Reproduce', title: 'Reproduce before touching code', who: [['sonnet', 'visual-qa · reproduce']],
       desc: 'Follows the bug’s steps against the local Docker stack, with console and network open, and takes “before” screenshots. If it cannot reproduce it, it stops. If the frontend renders what it receives and the API is wrong, it stops with the evidence and offers to fix it in the backend. For an API-only repo, api-qa reproduces it with the real call.',
-      files: ['merchant-portal/BUG-2087/reproduction.md', 'merchant-portal/BUG-2087/visual/00-before-….png'], you: 'Provides data if asked. Test users log in by themselves.', dwell: 3000,
+      files: [], you: 'Provides data if asked. Test users log in by themselves.', dwell: 3000,
       log: [{ t: 'visual-qa · reproduce', d: 'REPRODUCED: actual behavior seen' }] },
     { n: '6', short: 'Diagnosis', kind: 'stop', mark: 'you approve', title: 'Diagnosis and questions', who: [['opus', 'planner · bug mode']],
       desc: 'The cause with file and line, since when (which commit and which story introduced it), where else the code is used, whether the other portal has the same problem, and the proposed fix. It only asks what the diagnosis cannot answer.',
-      files: ['hu/BUG-2087/diagnosis.md', 'hu/BUG-2087/questions.md'], you: 'Approves the diagnosis. Even with no open questions, nothing is planned without approval.',
+      files: [], you: 'Approves the diagnosis. Even with no open questions, nothing is planned without approval.',
       prompt: 'Diagnosis: cause, since when, where else it’s used · approve?', reply: 'approve', wait: 1800 },
     { n: '7', short: 'Plan', kind: 'stop', mark: 'you approve', title: 'Plan', who: [['opus', 'planner · bug mode']],
       desc: 'The cause; T0, a test that reproduces the bug; the smallest fix, with no refactors along the way; and the regression scope: the linked story’s criteria, the affected screens and whether the bug is visual.',
-      files: ['merchant-portal/BUG-2087/plan.md'], you: 'Approves, adjusts or cancels.',
+      files: [], you: 'Approves, adjusts or cancels.',
       prompt: 'Plan: T0 + smallest fix + regression · approve?', reply: 'approve', wait: 1600 },
     { n: '8', short: 'Red→green', title: 'Red → fix → green → QA', who: [['sonnet', 'test-writer'], ['sonnet', 'implementer'], ['sonnet', 'visual-qa · bug mode']],
-      desc: 'The test must fail because of the bug. implementer fixes it, and both the new test and the existing specs must pass. visual-qa verifies the fix with “after” screenshots, the linked story’s criteria and the affected screens. Design measurements only when the bug is visual.',
+      desc: 'The test must fail because of the bug. implementer fixes it, both the new test and the existing specs must pass, and the tests must cover at least 70% of what changed. visual-qa verifies the fix with “after” screenshots, the linked story’s criteria and the affected screens. Design measurements only when the bug is visual.',
       meter: { type: 'seq', items: [['sonnet', 'test-writer'], ['sonnet', 'implementer'], ['sonnet', 'visual-qa']], result: 'test red → green ✅ · bug fixed ✅ · regression ✅' },
-      files: ['merchant-portal/BUG-2087/visual.md'], you: 'Nothing.', dwell: 3800,
+      files: [], you: 'Nothing.', dwell: 3800,
       log: [{ t: 'test-writer → implementer → visual-qa' }, { m: ' ', t: '', d: 'test red → green · before / after screenshots' }] },
     { n: '9', short: 'Review', title: 'Review', who: [['opus', 'reviewer · bug mode'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner']],
       desc: 'On top of the usual checks, the reviewer makes sure the fix addresses the cause and does not hide the symptom (a v-if that hides the error is a blocker), that the change is minimal and that the test asserts the expected behavior. Security only if the fix touches logic; Trivy only if it touches dependencies or the Dockerfile.',
       meter: { type: 'par', items: [['opus', 'reviewer'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner']] },
-      files: ['merchant-portal/BUG-2087/review.md', 'merchant-portal/BUG-2087/security.md'], you: 'Nothing.', dwell: 2800,
+      files: [], you: 'Nothing.', dwell: 2800,
       log: [{ t: 'reviewer · cause, not symptom' }] },
     { n: '10', short: 'Ready', kind: 'stop', mark: 'you test and decide', title: '“Bug fixed”', who: [['main', 'session']],
-      desc: 'A bug matrix per repo: reproduced before, fixed after, test red → green, regression. Then the cause and fix in three lines, how to test it locally and the commit message.',
-      files: ['hu/BUG-2087/status.md'], you: 'Reviews, tests locally and types “push”.',
+      desc: 'A bug matrix per repo: reproduced before, fixed after, test red → green, regression. Then the cause and fix in three lines, how to test it locally and the commit message, plus a merge request draft labelled as a bug.',
+      files: [], you: 'Reviews, tests locally and types “push”.',
       prompt: 'Bug matrix: before ✅ · after ✅ · red → green ✅', reply: 'push', wait: 1700 },
-    { n: '11', short: 'Push', kind: 'stop', mark: 'you confirm', title: 'Commit and push', who: [['main', 'session']],
-      desc: 'Commits only the planned files and pushes the fix/ branch. A guardrail checks for unplanned files and asks before pushing.',
-      files: [], you: 'Confirms the push.',
-      prompt: 'guardrail: planned files only ✓ · push?', reply: 'yes', wait: 1300,
-      after: [{ t: 'push → merge request link', c: 'dim' }] }
+    { n: '11', short: 'Push + MR', title: 'Commit, push and merge request', who: [['main', 'session']],
+      desc: 'Commits only the planned files and pushes the fix/ branch on the developer’s “push”. A guardrail checks for unplanned files and the test coverage. Then it opens the merge request, labelled as a bug.',
+      files: [], you: 'Nothing more to do: the “push” already approved it.', dwell: 3000,
+      log: [{ t: 'git push', d: 'guardrail: plan and coverage ✓' }, { t: 'merge request opened', d: 'bug label · assigned · reviewers' }] }
   ]
 });
 
 hfCmd({
-  id: 'hu-fix', label: '/hu-fix <id>', sub: 'Review comments', stepsNote: '8 steps · 4 checkpoints',
+  id: 'hu-fix', label: '/hu-fix <id>', sub: 'Review comments', stepsNote: '8 steps · 3 checkpoints',
   note: 'Review comments on a story’s merge request, simulated. Same branch, never a new one, and the same full verification before pushing again.',
   labels: { rail: 'Steps of /hu-fix', logHead: 'Example run · review comments' },
-  doneHTML: '<b>Merge request updated.</b><span>Same branch, a FIX commit and replies posted after the developer’s OK. Resolving threads and merging stay human.</span>',
+  doneHTML: '<b>Merge request updated.</b><span>Same branch, a FIX commit and the replies the developer picked. Merging stays human.</span>',
   steps: [
     { n: '1', short: 'Threads', title: 'Read the merge request threads', who: [['main', 'session']],
       desc: 'Reads the merge request threads: what each comment asks for and on which line. Without a GitLab token, the developer can paste the comments into the chat.',
@@ -687,32 +1078,31 @@ hfCmd({
       files: [], you: 'Chooses what to apply and, when needed, why not.',
       prompt: 'Review comments: which ones apply?', reply: 'chosen', wait: 1700 },
     { n: '3', short: 'Branch', title: 'Same branch', who: [['main', 'session']],
-      desc: 'Goes back to the story’s or the bug’s branch. /hu-fix never creates a new one.',
+      desc: 'Goes back to the story’s or the bug’s branch. /hu-fix never creates a new one. If the merge request has conflicts, it resolves them first by keeping both sides of each block.',
       files: [], you: 'Nothing.', dwell: 1800,
       log: [{ t: 'git checkout feature/US-1042-…', d: 'same branch' }] },
     { n: '4', short: 'Apply', title: 'Apply and verify', who: [['sonnet', 'implementer'], ['sonnet', 'test-writer'], ['sonnet', 'visual-qa']],
       desc: 'implementer applies each comment. test-writer joins when the fix touches logic or tested components. visual-qa runs the full regression and a design pass in batches; for an API, api-qa makes the calls.',
       meter: { type: 'seq', items: [['sonnet', 'implementer'], ['sonnet', 'test-writer'], ['sonnet', 'visual-qa']], result: 'full regression ✅ · design pass ✅' },
-      files: ['merchant-portal/US-1042/visual.md'], you: 'Nothing.', dwell: 3600,
+      files: [], you: 'Nothing.', dwell: 3600,
       log: [{ t: 'implementer → test-writer → visual-qa' }] },
     { n: '5', short: 'Review', title: 'Review', who: [['opus', 'reviewer'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner']],
       desc: 'The reviewer always runs. Security only if the fix touches logic; Trivy only if it touches dependencies or the Dockerfile.',
       meter: { type: 'par', items: [['opus', 'reviewer'], ['opus', 'security-reviewer'], ['sonnet', 'vuln-scanner']] },
-      files: ['merchant-portal/US-1042/review.md'], you: 'Nothing.', dwell: 2600,
+      files: [], you: 'Nothing.', dwell: 2600,
       log: [{ t: 'reviewer', d: 'security and Trivy only when relevant' }] },
     { n: '6', short: 'Ready', kind: 'stop', mark: 'you test and decide', title: 'Every comment with its status', who: [['main', 'session']],
       desc: 'Shows each comment with its status, applied and verified or not applied with the reason, and how to test it locally.',
-      files: ['hu/US-1042/status.md'], you: 'Reviews, tests and types “push”.',
+      files: [], you: 'Reviews, tests and types “push”.',
       prompt: 'Comments: status of each one', reply: 'push', wait: 1600 },
-    { n: '7', short: 'Push', kind: 'stop', mark: 'you confirm', title: 'FIX commit and push', who: [['main', 'session']],
-      desc: 'A FIX commit on the same branch and a push. The merge request updates by itself.',
-      files: [], you: 'Confirms the push.',
-      prompt: 'guardrail: planned files only ✓ · push?', reply: 'yes', wait: 1300,
-      after: [{ t: 'push → merge request updated', c: 'dim' }] },
-    { n: '8', short: 'Reply', kind: 'stop', mark: 'you confirm', title: 'Reply on the merge request', who: [['main', 'session']],
-      desc: 'Drafts a reply to each thread and shows the exact text before anything is posted. Resolving threads is asked separately. It also logs whether its own review had caught each comment.',
-      files: [], you: 'Confirms the replies. Resolving threads is a separate question.',
-      prompt: 'Replies on the merge request · preview', reply: 'confirm', wait: 1500,
+    { n: '7', short: 'Push', title: 'FIX commit and push', who: [['main', 'session']],
+      desc: 'A FIX commit on the same branch and a push, on the developer’s “push” and with the test coverage in order. The merge request updates by itself.',
+      files: [], you: 'Nothing more to do.', dwell: 2200,
+      log: [{ t: 'git push', d: 'merge request updated' }] },
+    { n: '8', short: 'Reply', kind: 'stop', mark: 'you choose', title: 'Reply on the merge request', who: [['main', 'session']],
+      desc: 'Drafts a reply to each thread; the developer picks which ones go out and whether threads get resolved. It also logs whether its own review had caught each comment.',
+      files: [], you: 'Picks the replies and whether to resolve the threads.',
+      prompt: 'Replies on the merge request · which ones?', reply: 'all, unresolved', wait: 1500,
       after: [{ t: 'replies posted as the developer', c: 'dim' }] }
   ]
 });
@@ -725,23 +1115,23 @@ hfCmd({
   steps: [
     { n: '1', short: 'MR', title: 'Pick the merge request', who: [['main', 'session']],
       desc: 'With no arguments it shows the inbox: merge requests waiting for review and the developer’s own. With a link it downloads that one (description, pipeline, approvals, diff and threads) and sums it up in five lines.',
-      files: ['admin-portal/MR-128/mr.md', 'admin-portal/MR-128/diff.patch', 'admin-portal/MR-128/threads.md'], you: 'Picks the merge request from the inbox, or passes the link.',
+      files: [], you: 'Picks the merge request from the inbox, or passes the link.',
       log: [{ m: '›', c: 'you', t: '/mr admin-portal!128' }, { t: 'gitlab', d: 'MR, diff, pipeline and threads' }] },
     { n: '2', short: 'Context', title: 'Context without touching your branch', who: [['main', 'session'], ['sonnet', 'project-scout']],
-      desc: 'Fetches the merge request’s commit and reads files with git show: no branch switch, nothing half-done gets touched. Finds the story from the branch or title and pulls it if missing. If the repo has no profile yet, it builds one on the spot.',
-      files: ['admin-portal/project-profile.md'], you: 'If there is more than one story or none, picks which one to review against.', dwell: 2600,
+      desc: 'Reads the merge request’s code without switching branches: nothing half-done gets touched. Finds the story from the branch or title and pulls it if missing. If the repo has no profile yet, it builds one on the spot.',
+      files: [], you: 'If there is more than one story or none, picks which one to review against.', dwell: 2600,
       log: [{ t: 'git fetch · git show', d: 'your branch is untouched' }] },
     { n: '3', short: 'Review', title: 'Review', who: [['opus', 'mr-reviewer'], ['main', 'session']],
       desc: 'Acceptance criteria, behavior, repo conventions, security, tests, cleanliness, dependencies and pipeline. It reads whole files, not just the diff. Every finding has a severity, evidence and a proposed comment, and the session confirms each blocker in the code before showing it. Problems that predate the merge request are not pinned on the author.',
-      files: ['admin-portal/MR-128/review.md'], you: 'Nothing.', dwell: 3200,
+      files: [], you: 'Nothing.', dwell: 3200,
       log: [{ t: 'mr-reviewer', d: 'findings with evidence and proposed comments' }] },
     { n: '4', short: 'Decide', kind: 'stop', mark: 'you choose', title: 'Show and decide', who: [['main', 'session']],
       desc: 'The verdict (approve, approve with comments or request changes), the criteria table and every finding with the exact text that would be posted. Wording can be adjusted before anything goes out.',
       files: [], you: 'Chooses what gets posted and whether to approve.',
       prompt: 'Verdict and findings · what gets posted?', reply: 'blockers and major', wait: 1900 },
     { n: '5', short: 'Post', kind: 'stop', mark: 'you confirm', title: 'Preview and post', who: [['main', 'session']],
-      desc: 'Builds the batch and runs a preview: which merge request, which user and the full text of every comment. The preview issues a code that posting requires, and it expires if the batch, the merge request or the user changes. An approval, if any, goes out last.',
-      files: ['admin-portal/MR-128/batch.json', 'admin-portal/MR-128/posted.md'], you: 'Reads the preview and accepts. A rejection is never retried.',
+      desc: 'Shows exactly what will be posted, on which merge request and under which user. Nothing goes out without the developer’s OK, and an approval, if any, goes out last.',
+      files: [], you: 'Reads the preview and accepts. A rejection is never retried.',
       prompt: 'Preview: MR !128 · your user · chosen comments', reply: 'confirm', wait: 1600,
       after: [{ t: 'posted on GitLab as the developer', c: 'dim' }] }
   ]
@@ -749,6 +1139,30 @@ hfCmd({
 
 FlowTabs(document.getElementById('fs-hu'), HF_CMDS, { aria: 'hu-flow commands' });
 /* FS-JS:END */
+</script>
+<script>
+/* NR-JS: valor de cada barra al pasar el mouse o con el teclado */
+(function () {
+  var tip = document.createElement('div');
+  tip.className = 'nr-tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  function show(ev) {
+    var el = ev.currentTarget, text = el.getAttribute('data-tip');
+    if (!text) return;
+    tip.textContent = text; tip.hidden = false;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+    var y = r.top - h - 10; if (y < 8) y = r.bottom + 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll('.nr [data-tip]').forEach(function (el) {
+    el.setAttribute('aria-label', el.getAttribute('data-tip'));
+    el.addEventListener('mouseenter', show); el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', show); el.addEventListener('blur', hide);
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
 </script>
 
 </body></html>
