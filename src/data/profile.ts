@@ -75,20 +75,22 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/agustinrodriguez98',
     resume: '/agustin-rodriguez-resume.pdf',
   },
-  updated: 'November 2026',
+  updated: 'December 2026',
 }
 
 export const agentRun = {
   name: 'hu-flow',
-  caption: 'user story → merge-ready branch',
+  caption: 'user story → merge request',
   steps: [
     { label: 'Read the story and the Figma design', kind: 'step' },
-    { label: 'Plan the change', kind: 'step' },
+    { label: 'Human confirms the scope', kind: 'checkpoint' },
+    { label: 'Human answers open questions', kind: 'checkpoint' },
     { label: 'Human approves the plan', kind: 'checkpoint' },
-    { label: 'Implement and write tests', kind: 'step' },
+    { label: 'Implement and write tests', kind: 'step', detail: '≥ 70% coverage' },
     { label: 'Verify each acceptance criterion', kind: 'step', detail: 'browser / API' },
     { label: 'Code, security and Trivy reviews', kind: 'step', detail: 'in parallel' },
-    { label: 'Human approves the merge', kind: 'checkpoint' },
+    { label: 'Human tests it and types “push”', kind: 'checkpoint' },
+    { label: 'Push and open the merge request', kind: 'step' },
   ] as { label: string; kind: 'step' | 'checkpoint'; detail?: string }[],
   footer: [
     { value: '12', label: 'agents' },
@@ -105,7 +107,7 @@ export const work: CaseStudy[] = [
     period: '2026',
     status: 'Used every day by my team',
     summary:
-      'A workflow of 12 Claude Code agents that takes an Azure DevOps user story to a branch ready to merge, while a developer stays in control.',
+      'A workflow of 12 Claude Code agents that takes an Azure DevOps user story or bug to an open merge request, while a developer stays in control.',
     problem:
       'I moved to a new team with a project I didn’t know and tight deadlines. Every story went through the same manual steps: read the ticket and the design, plan, code, write tests, check every criterion, review. Developers rarely wrote unit or automated tests; only QA had automation.',
     built: [
@@ -113,20 +115,21 @@ export const work: CaseStudy[] = [
       'Code, security and Trivy vulnerability reviews that run in parallel before a merge request is opened.',
       'Hook guardrails written in Python that block risky actions, and 4 checkpoints where a human approves before the workflow moves on.',
       'A failure loop: errors go back to the implementing agent, and after repeated failures the run stops and asks a developer to decide.',
+      'When the developer types “push”, it pushes the branch and opens the merge request with a description and reviewers. Nothing goes out if the tests cover less than 70% of the changed lines.',
     ],
     decisions: [
       'Humans approve, agents execute: every checkpoint can stop or redirect the run, and nothing is merged automatically.',
-      'The workflow is software too, so it has its own test suite (693 tests).',
+      'The workflow is software too, so it has its own test suite (1,268 tests).',
       'Measured before optimizing: a cost analysis of 6,776 agent calls showed that 64% of spend was context being sent again.',
     ],
     metrics: [
       { value: '37', label: 'user stories I delivered in 6 weeks' },
       { value: '100%', label: 'of planned sprint tasks done since the team adopted it' },
-      { value: '693', label: 'tests on the workflow itself' },
+      { value: '1,268', label: 'tests on the workflow itself' },
     ],
     stack: ['Claude Code', 'Subagents', 'MCP', 'Hooks (Python)', 'Skills', 'Azure DevOps', 'Figma', 'GitLab', 'Trivy', 'Vue 3', 'Laravel'],
     links: [{ label: 'See it run', href: '/hu-flow/' }],
-    note: 'The code is private; the interactive walkthrough shows each command step by step. My team adopted it after I presented it, and it also reviews teammates’ merge requests. Happy to walk through it on a call.',
+    note: 'The code is private; the walkthrough shows each command step by step, with real numbers measured over two months of work. My team adopted it after I presented it, and it also reviews teammates’ merge requests. Happy to walk through it on a call.',
   },
   {
     id: 'onprem-ai',
