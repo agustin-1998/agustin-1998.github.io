@@ -63,6 +63,9 @@ h1 em{font-style:normal;color:var(--stop)}
 .fact{display:flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 11px}
 .fact b{font-family:var(--display);font-size:1.2rem;font-variant-numeric:tabular-nums}
 .fact span{color:var(--muted);font-size:.86rem}
+.adoption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;color:var(--ink);font-size:.95rem}
+.adoption i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.adoption .sep{color:var(--faint)}
 .sim{display:grid;gap:12px;padding-top:8px}
 .sim-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
 .sim-head h2{font-size:1.35rem}
@@ -349,6 +352,7 @@ section.nr{gap:30px}
       <div class="fact"><b>1,268</b><span>automated tests of the workflow</span></div>
       <div class="fact"><b>0</b><span>merge requests merged automatically</span></div>
     </div>
+    <p class="adoption"><i aria-hidden="true"></i><span>In daily use by my team</span><span class="sep" aria-hidden="true">·</span><span>Being proposed to management as the standard workflow for every development team</span></p>
   </header>
 
   <section class="sim" aria-labelledby="sim-title">
@@ -376,12 +380,14 @@ section.nr{gap:30px}
         <li>APIs get real calls to every endpoint, including without a session and with a role that should be denied.</li>
         <li>Tests must cover at least 70% of the lines that changed, or there is no push and no merge request. Tests that assert nothing are rejected in review.</li>
         <li>If anything changes after that, the whole pass runs again.</li>
+        <li>After the push, the merge request runs the team’s GitLab CI/CD pipeline: automated tests and Docker image tagging.</li>
       </ul>
     </div>
     <div class="note">
       <h3>Measured, not guessed</h3>
       <ul>
         <li>Used in production work since September 2026: 8 user stories and 16 bugs taken to the merge request, plus 40 merge request reviews.</li>
+        <li>Since my team adopted it, we’ve completed every planned task in each sprint.</li>
         <li>Every story and bug is timed step by step, automatically. The numbers below come from those logs.</li>
         <li>A token-cost analysis of 6,776 model calls showed that 64% of the spend was re-sent context, which led to shorter verification batches.</li>
         <li>A triage that predicts when a one-page plan is enough, instead of the full planner, runs in shadow mode first. It only switches on after 5 predicted cases with zero misses.</li>
