@@ -254,7 +254,7 @@ export const experience: Role[] = [
     period: 'Feb 2022 – Dec 2023',
     place: 'US-based API company · Remote',
     points: [
-      'Owned 3 to 5 API products at a time, end to end (UX, UI, Laravel backend, MySQL, testing and releases), in a team of 2 to 4 developers with no designers or QA.',
+      'Owned 5 to 8 API products at a time, end to end (UX, UI, Laravel backend, MySQL, testing and releases), in a team of 2 to 4 developers with no designers or QA.',
       'Chose the architecture and patterns for new APIs and built them frontend and backend.',
       'Handled production incidents from health monitoring and Sentry alerts. When DDoS traffic took APIs down, I added per-IP rate limiting to keep them up; Cloudflare came later.',
       'Led the Zyla API Hub marketplace, redesigned Metals-API (one of the highest-revenue products) and rebuilt about 70% of Woord, a text-to-speech product.',
