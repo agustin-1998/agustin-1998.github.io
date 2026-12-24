@@ -168,11 +168,11 @@ export const work: CaseStudy[] = [
     period: '2024 – 2026',
     status: 'In production',
     summary:
-      'Three legacy systems, each over 20 years old, rebuilt as Vue 3 frontends on Laravel APIs behind an API gateway, plus the base project that new frontends now start from.',
+      'Three legacy .NET systems, each over 20 years old, rebuilt as Vue 3 frontends on Laravel APIs behind an API gateway, plus the base project that new frontends now start from.',
     problem:
       'The internal systems were 20-year-old monoliths with slow pages, dated UX and security gaps, such as sessions that never expired. They could not be replaced in one go, and every new frontend started from zero.',
     built: [
-      'The self-service portal from scratch: 350+ agency users track balances, earnings and cash flow, manage user access and configure their agency.',
+      'The self-service portal from scratch: thousands of agency users track balances, earnings and cash flow, manage user access and configure their agency.',
       'Vue 3 frontends for the document intake system and for the board-meeting platform used by senior leadership.',
       'A shared base project with layout, routing, authentication with expiring tokens, an API layer and common components.',
       'Docker for legacy and new projects, moved to GitLab CI/CD with encrypted per-environment variables.',
@@ -184,7 +184,7 @@ export const work: CaseStudy[] = [
     ],
     metrics: [
       { value: '3', label: 'legacy systems migrated' },
-      { value: '350+', label: 'agency users on the portal' },
+      { value: '1,000+', label: 'agency users on the portal' },
       { value: '1st', label: 'shared frontend base in the company' },
     ],
     stack: ['Vue 3', 'TypeScript', 'Pinia', 'Tailwind CSS', 'Laravel', 'MySQL', 'API gateway', 'Docker', 'GitLab CI/CD'],
@@ -226,8 +226,8 @@ export const experience: Role[] = [
     place: 'Banking technology, Banco Provincia group · Buenos Aires · Hybrid',
     points: [
       'Frontend lead on internal platforms, on teams of 3 to 8 developers, reporting to the Product Owner.',
-      'Migrated three legacy systems, each over 20 years old, to Vue 3 frontends on Laravel APIs behind an API gateway, step by step with the strangler fig pattern.',
-      'Built the self-service portal used by 350+ agency users and the company’s first frontend base project.',
+      'Migrated three legacy .NET systems, each over 20 years old, to Vue 3 frontends on Laravel APIs behind an API gateway, step by step with the strangler fig pattern.',
+      'Built the self-service portal used by thousands of agency users and the company’s first frontend base project.',
       'Dockerized legacy and new projects and moved them to GitLab CI/CD with encrypted per-environment variables.',
       'Designed hu-flow, a 12-agent Claude Code workflow my team uses every day: I delivered 37 user stories in 6 weeks, and the team has completed every planned sprint task since adopting it.',
       'Moved in late 2026 to a new team to improve its frontend and its AI system.',
