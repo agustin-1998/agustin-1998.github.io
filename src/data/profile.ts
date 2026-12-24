@@ -258,9 +258,9 @@ export const experience: Role[] = [
       'Chose the architecture and patterns for new APIs and built them frontend and backend.',
       'Handled production incidents from health monitoring and Sentry alerts. When DDoS traffic took APIs down, I added per-IP rate limiting to keep them up; Cloudflare came later.',
       'Led the Zyla API Hub marketplace, redesigned Metals-API (one of the highest-revenue products) and rebuilt about 70% of Woord, a text-to-speech product.',
-      'Built a Python OCR flow with Tesseract for Plaraphy, and integrated Stripe payments and Algolia search.',
+      'Built a Python OCR flow with Tesseract for Plaraphy, and integrated Stripe payments, Algolia search and HubSpot.',
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Vue.js', 'jQuery', 'Python', 'Stripe', 'Algolia', 'Sentry', 'Heroku'],
+    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Vue.js', 'jQuery', 'Python', 'Stripe', 'Algolia', 'HubSpot', 'Sentry', 'Heroku'],
   },
   {
     company: 'Freelance',
